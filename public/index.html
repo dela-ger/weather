@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WeatherWear Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Weather-Powered Outfit Recommendation Engine</p>
+          <h1>Build an outfit around the forecast, your style, and your last good decision.</h1>
+          <p class="hero-text">
+            Pull live weather from OpenWeatherMap, blend it with your preferences, and keep your last
+            recommendation available even when you lose connection.
+          </p>
+          <div class="hero-pills">
+            <span>Stateless backend</span>
+            <span>Session-driven frontend</span>
+            <span>Offline fallback</span>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="status-card">
+            <div>
+              <p class="status-label">Session memory</p>
+              <strong id="storageStatus">Ready</strong>
+            </div>
+            <div>
+              <p class="status-label">Network</p>
+              <strong id="networkStatus">Checking...</strong>
+            </div>
+          </div>
+          <div class="mini-preview" id="miniPreview">
+            <div class="mini-preview-icon">&#9728;</div>
+            <div>
+              <p class="status-label">Last recommendation</p>
+              <strong>No cached look yet</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel controls-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Preferences</p>
+              <h2>Personalize your outfit logic</h2>
+            </div>
+          </div>
+
+          <form id="recommendationForm" class="controls-grid">
+            <label class="field">
+              <span>City</span>
+              <input id="cityInput" name="city" type="text" placeholder="Reykjavik" required />
+            </label>
+
+            <label class="field">
+              <span>Style profile</span>
+              <select id="styleSelect" name="style">
+                <option value="casual">Casual</option>
+                <option value="sporty">Sporty</option>
+                <option value="smart">Smart</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Preferred color palette</span>
+              <input id="paletteInput" name="colorPalette" type="text" placeholder="Earth tones, monochrome..." />
+            </label>
+
+            <label class="field">
+              <span>Always carry</span>
+              <input id="carryInput" name="alwaysCarry" type="text" placeholder="Reusable bottle, tote..." />
+            </label>
+
+            <div class="toggle-row">
+              <label class="checkbox">
+                <input id="autoSaveToggle" type="checkbox" checked />
+                <span>Remember preferences on this device</span>
+              </label>
+            </div>
+
+            <button class="primary-button" type="submit" id="submitButton">Get recommendation</button>
+          </form>
+        </section>
+
+        <section class="panel results-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Recommendation</p>
+              <h2 id="resultTitle">Waiting for your forecast</h2>
+            </div>
+            <div class="weather-badge" id="weatherBadge">
+              <span class="weather-icon">&#9729;</span>
+              <span>Live weather</span>
+            </div>
+          </div>
+
+          <div class="message-banner" id="messageBanner">Enter a city to generate an outfit plan.</div>
+
+          <section class="summary-card" id="summaryCard" hidden>
+            <div class="summary-main">
+              <div class="weather-glyph" id="weatherGlyph">&#9728;</div>
+              <div>
+                <p class="summary-location" id="summaryLocation"></p>
+                <h3 id="summaryHeadline"></h3>
+                <p class="summary-meta" id="summaryMeta"></p>
+              </div>
+            </div>
+            <div class="highlight-list" id="highlightList"></div>
+          </section>
+
+          <section class="cards-grid" id="cardsGrid"></section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

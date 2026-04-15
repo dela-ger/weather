@@ -1,0 +1,21 @@
+{
+  "name": "weather-outfit-engine",
+  "version": "1.0.0",
+  "description": "Weather-powered outfit recommendation engine with Express backend and offline-capable frontend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "weather",
+    "outfit",
+    "express",
+    "openweathermap"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.21.2"
+  }
+}
