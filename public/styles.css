@@ -334,9 +334,10 @@ h2 {
 .outfit-card:nth-child(5) { animation-delay: 260ms; }
 
 .card-icon {
-  width: 56px;
-  height: 56px;
-  font-size: 1.4rem;
+  width: clamp(72px, 9vw, 96px);
+  aspect-ratio: 1;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  flex: 0 0 auto;
 }
 
 .card-title-row {
@@ -386,6 +387,11 @@ h2 {
 
   .cards-grid {
     grid-template-columns: 1fr;
+  }
+
+  .card-icon {
+    width: clamp(68px, 22vw, 84px);
+    font-size: clamp(2rem, 12vw, 2.8rem);
   }
 
   .status-card {
